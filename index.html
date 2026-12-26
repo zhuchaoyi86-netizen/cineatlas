@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>CineAtlas · 世界电影地图</title>
+    <meta
+      name="description"
+      content="从世界地图出发，探索不同时代的导演与电影作品。"
+    />
+    <meta name="theme-color" content="#18181a" />
+    <meta property="og:title" content="CineAtlas · 世界电影地图" />
+    <meta
+      property="og:description"
+      content="从喜欢的导演出发，探索 283 部电影与跨越国界的影史脉络。"
+    />
+    <meta
+      property="og:image"
+      content="https://cineatlas-world.pages.dev/assets/frame-tt0056663.jpg"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/frame-tt0056663.jpg"
+      fetchpriority="high"
+    />
+    <link rel="icon" href="brand.svg" />
+    <link rel="stylesheet" href="style.css?v=13" />
+    <link rel="stylesheet" href="cinema.css?v=13" />
+    <link rel="preload" as="image" href="assets/night.webp" />
+    <script src="data.js?v=13" defer></script>
+    <script src="notes.js?v=13" defer></script>
+    <link rel="stylesheet" href="studio.css?v=13" />
+    <script src="motion.js?v=13" defer></script>
+    <script src="guide.js?v=13" defer></script>
+    <link rel="stylesheet" href="edition.css?v=13" />
+    <link rel="stylesheet" href="screen.css?v=13" />
+    <script src="history.js?v=13" defer></script>
+    <link rel="stylesheet" href="sync.css?v=13" />
+    <script src="library-store.js?v=13" defer></script>
+    <script src="account.js?v=13" defer></script>
+    <script src="sync.js?v=13" defer></script>
+    <script src="app.js?v=13" defer></script>
+  </head>
+  <body>
+    <header>
+      <button
+        class="brand"
+        data-do="welcome"
+        aria-label="CineAtlas 首页"
+        title="打开首页"
+      >
+        <img width="38" height="38" src="brand.svg" alt="" /><span
+          >CineAtlas</span
+        >
+      </button>
+      <nav id="nav"></nav>
+      <button class="search" data-do="search" aria-label="搜索导演、电影或流派">
+        <i data-icon="search"></i><span>导演、电影、流派</span><kbd>⌘ K</kbd>
+      </button>
+      <button class="saved" data-do="saved" aria-label="我的收藏">
+        <i data-icon="save"></i><span>我的收藏</span>
+      </button>
+    </header>
+    <main id="map" aria-label="世界导演地图">
+      <div id="canvas" tabindex="0" aria-label="拖动地图，滚轮缩放，方向键移动">
+        <div id="world">
+          <div id="earth"></div>
+          <div id="grid"></div>
+          <div id="labels"></div>
+        </div>
+        <div id="streets"></div>
+        <div id="shade"></div>
+        <div id="markers"></div>
+        <div id="peek" aria-hidden="true"></div>
+      </div>
+      <div id="toolbar">
+        <div id="filters"></div>
+        <button class="pill random" data-do="random" aria-label="随机探索">
+          <i data-icon="shuffle"></i><span>随机探索</span>
+        </button>
+      </div>
+      <aside id="spot"></aside>
+      <div id="credits" hidden>
+        © <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> ·
+        <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> ·
+        <a href="https://openstreetmap.org/copyright" target="_blank"
+          >OpenStreetMap</a
+        >
+      </div>
+      <section class="tools">
+        <button
+          data-do="theme"
+          aria-expanded="false"
+          aria-label="切换地图配色"
+          title="切换地图配色"
+        >
+          <i data-icon="layers"></i>
+        </button>
+        <div>
+          <button data-do="plus" aria-label="放大">
+            <i data-icon="plus"></i></button
+          ><button data-do="minus" aria-label="缩小">
+            <i data-icon="minus"></i>
+          </button>
+        </div>
+        <button data-do="center" aria-label="重置地图视角">
+          <i data-icon="target"></i>
+        </button>
+        <button data-do="full" aria-label="全屏浏览">
+          <i data-icon="full"></i>
+        </button>
+      </section>
+      <section id="history" aria-label="交互式影史关系图" hidden></section>
+      <section id="timeline"></section>
+    </main>
+    <div id="popup" hidden></div>
+    <dialog id="overlay"></dialog>
+    <div id="notice" role="status"></div>
+  </body>
+</html>

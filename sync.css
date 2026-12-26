@@ -1,0 +1,192 @@
+#overlay.account {
+  max-width: min(92vw, 490px);
+  overscroll-behavior: contain;
+  color-scheme: dark;
+}
+.syncBar,
+.accountLinks,
+.vault .consent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.syncBar {
+  padding: 16px 18px;
+  background: linear-gradient(108deg, #ffffff0c, #ffffff03);
+  border: 1px solid #fff2;
+  border-radius: 10px;
+  margin: 2px 0 22px;
+}
+.syncBar > div {
+  flex: 1 1 200px;
+  overflow-wrap: anywhere;
+}
+.syncBar strong {
+  font: 600 16px/1.6 var(--serif);
+}
+.syncBar small {
+  display: block;
+  color: #ccc9cb;
+  font-size: 13px;
+  line-height: 1.55;
+}
+#overlay .vault {
+  display: grid;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.vault > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.vault p,
+.compare p {
+  margin: 0;
+  color: #d4d1d0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vault label {
+  display: block;
+  font-weight: 500;
+}
+.vault input:not([type='checkbox'], [type='radio']) {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  border: 1px solid #fff3;
+  background: #171719;
+  color: white;
+  border-radius: 6px;
+  font: 400 16px/1.4 var(--num);
+}
+.vault input::placeholder {
+  font-size: 13px;
+  color: #a6a4a5;
+}
+.vault input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.vault input {
+  accent-color: var(--cue);
+}
+.vault .consent,
+.vault fieldset label {
+  cursor: pointer;
+}
+.vault :is([type='checkbox'], [type='radio']) {
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+  margin: 0 5px 0 0;
+}
+.vault small {
+  color: #ffb8a4;
+  font-size: 14px;
+}
+.vault small:empty {
+  display: none;
+}
+.vault :disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+#overlay :is(.vault, .syncBar) .primary {
+  background: var(--silver);
+  color: #171719;
+  padding: 12px 20px;
+  border-radius: 24px;
+  font-weight: 600;
+}
+#overlay :is(.vault, .syncBar) .primary:hover {
+  background: #ffcab8;
+}
+.accountLinks {
+  justify-content: space-between;
+  margin-top: 16px;
+}
+#overlay .textLink {
+  font: 500 14px/2 var(--num);
+  color: #f7cebf;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #f7cebf55;
+}
+.keyCard,
+.vault fieldset,
+.compare {
+  padding: 14px;
+  background: #171719;
+  border: 1px solid #ffffff22;
+  border-radius: 8px;
+  margin: 0;
+}
+.keyCard code {
+  display: block;
+  padding: 8px 0;
+  font-size: 15px;
+  user-select: all;
+  color: white;
+  word-break: break-all;
+}
+.keyCard p,
+.vault fieldset p {
+  font-size: 13px;
+  color: #bdbbbb;
+  margin: 5px 0;
+}
+.vault fieldset p {
+  margin-left: 26px;
+}
+.vault fieldset label + label {
+  margin-top: 14px;
+}
+.compare {
+  margin-bottom: 16px;
+}
+.compare p {
+  margin: 8px 0;
+}
+.syncAlert {
+  position: sticky;
+  top: 4px;
+  z-index: 10;
+  padding: 12px;
+  background: #fff0e7;
+  color: #19191c;
+  border-radius: 8px;
+  font-size: 14px;
+}
+details.journal small {
+  line-height: 1.5;
+  margin-right: 6px;
+}
+@media (max-width: 540px) {
+  .syncBar {
+    padding: 14px;
+    gap: 10px;
+  }
+  .syncBar > div {
+    flex-basis: 100%;
+  }
+  #overlay .syncBar button {
+    font-size: 14px;
+    flex: 1;
+    white-space: nowrap;
+  }
+  .vault input::placeholder {
+    font-size: 12px;
+  }
+}
+
+.favorite[aria-busy='true'] {
+  opacity: 0.52;
+  cursor: progress;
+}
+.collection .sub a {
+  color: var(--gold);
+}
